@@ -1,5 +1,5 @@
 {
   "dependencies": {
-    "msedge-tts": "^1.0.5"
+    "@andresaya/edge-tts": "latest"
   }
 }
