@@ -1,5 +1,7 @@
 {
+  "name": "my-edge-tts",
+  "version": "1.0.0",
   "dependencies": {
-    "@andresaya/edge-tts": "latest"
+    "msedge-tts": "^2.0.4"
   }
 }
