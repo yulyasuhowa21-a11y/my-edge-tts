@@ -11,12 +11,13 @@ module.exports = async (req, res) => {
   const rate = body.rate || req.query.rate || '+0%';
 
   if (!text || !voice) {
-    return res.status(400).send('Missing params: text=' + !!text + ', voice=' + voice);
+    return res.status(400).send('Missing params');
   }
 
   try {
     const tts = new EdgeTTS();
     await tts.synthesize(String(text), String(voice), {
+      voice: String(voice),
       rate: String(rate),
       outputFormat: 'audio-24khz-48kbitrate-mono-mp3'
     });
