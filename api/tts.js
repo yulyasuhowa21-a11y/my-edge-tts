@@ -1,4 +1,4 @@
-const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
+const { MsEdgeTTS, OUTPUT_FORMAT, ProsodyOptions } = require('msedge-tts');
 
 module.exports = async (req, res) => {
   const { text, voice, rate = '+0%' } = req.body || req.query;
@@ -6,7 +6,9 @@ module.exports = async (req, res) => {
   try {
     const tts = new MsEdgeTTS();
     await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-    const { audioStream } = tts.toStream(text, { rate });
+    const prosody = new ProsodyOptions();
+    prosody.rate = rate;
+    const { audioStream } = tts.toStream(text, prosody);
     const chunks = [];
     for await (const chunk of audioStream) {
       chunks.push(chunk);
@@ -14,6 +16,6 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', 'audio/mpeg');
     res.send(Buffer.concat(chunks));
   } catch (e) {
-    res.status(500).send(e.message);
+    res.status(500).send(String(e && (e.stack || e.message || JSON.stringify(e))));
   }
 };
