@@ -1,6 +1,5 @@
 {
-  "type": "module",
   "dependencies": {
-    "edge-tts-universal": "latest"
+    "msedge-tts": "^1.0.5"
   }
 }
