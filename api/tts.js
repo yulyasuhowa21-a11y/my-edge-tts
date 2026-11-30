@@ -1,4 +1,4 @@
-const { EdgeTTS } = require('@andresaya/edge-tts');
+const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
 
 module.exports = async (req, res) => {
   let body = req.body || {};
@@ -15,13 +15,16 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const tts = new EdgeTTS();
-    await tts.synthesize(String(text), String(voice), {
-      voice: String(voice),
-      rate: String(rate),
-      outputFormat: 'audio-24khz-48kbitrate-mono-mp3'
-    });
-    const buffer = tts.toBuffer();
+    const tts = new MsEdgeTTS();
+    await tts.setMetadata(String(voice), OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+    const { audioStream } = await tts.toStream(String(text), { rate: String(rate) });
+
+    const chunks = [];
+    for await (const chunk of audioStream) {
+      chunks.push(chunk);
+    }
+    const buffer = Buffer.concat(chunks);
+
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('X-Used-Voice', String(voice));
     res.send(buffer);
