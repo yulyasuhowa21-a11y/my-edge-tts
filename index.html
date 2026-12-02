@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YuTo</title>
+
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-dark.png" />
+
+  <!-- Автоматическая иконка под тему устройства -->
+  <link rel="icon" type="image/png" href="/icon-light.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="/icon-dark.png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="/icon-dark.png" />
+
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="YuTo" />
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #111827;
+      color: #f9fafb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    img {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    p {
+      font-size: 15px;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <img src="/icon-dark.png" alt="YuTo" />
+  <p>Запуск YuTo...</p>
+
+  <script>
+    const TARGET_URL = "https://script.google.com/macros/s/AKfycbwH0QszlSvvOjgMwgUnUVH9ojIZsn89XWX7wj15WEbGJxR8c9j9QVnAKXM7ruXy1QJS/exec";
+    setTimeout(function () {
+      window.location.replace(TARGET_URL);
+    }, 350);
+  </script>
+</body>
+</html>
